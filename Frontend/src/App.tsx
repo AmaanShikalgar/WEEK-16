@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
-  const [socket,setSocket] = useState(null);
+  const [socket,setSocket] = useState<WebSocket | null>(null);
   const [message, setMessage] = useState("");
 
   const sendMessage = () =>{
@@ -23,11 +23,13 @@ function App() {
   },[]);
 
   return (
-    <div>
-      <input type='text' placeholder='message' value={message} onChange={(e)=>{
-        setMessage(e.target.value)
-      }}/>
-      <button onClick={sendMessage}>Send</button>
+    <div className='bg-slate-600 flex justify-center items-center h-screen'>
+      <div className='bg-amber-50 border-2 ]'>
+        <input type='text' placeholder='message' value={message} onChange={(e)=>{
+          setMessage(e.target.value)
+        }}/>
+        <button className='border-2' onClick={sendMessage}>Send</button>
+      </div>
     </div>
   )
 }
